@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>席次表エディタ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="editor.css">
+<script src="editor.js" type="module"></script>
+</head>
+<body>
+<main class="editor">
+  <header>
+    <h1>席次表エディタ</h1>
+    <p>変更はこのブラウザに下書きとして保存されます。</p>
+    <div class="editor-actions">
+      <a class="editor-button primary" href="./?draft=1" target="_blank" rel="noopener">下書きをプレビュー</a>
+      <button id="export" type="button">データを書き出す</button>
+      <button id="import-button" type="button">データを読み込む</button>
+      <input id="import" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="editor-status" role="status"></p>
+  </header>
+  <fieldset id="editor-fields" disabled>
+    <section class="editor-panel">
+      <h2>会場の卓配置</h2>
+      <p>高砂側から順に、各段の卓を左から右へ入力します。卓の文字はスペース区切りです。</p>
+      <form id="layout-form">
+        <div id="layout-rows"></div>
+        <button type="submit">卓配置を保存</button>
+      </form>
+    </section>
+    <section class="editor-panel">
+      <h2>ゲストと座席</h2>
+      <label>卓を選ぶ <select id="editor-table"></select></label>
+      <p>お名前を選んで編集します。空いている位置からゲストを追加できます。</p>
+      <div class="editor-seating">
+        <p>高砂側</p>
+        <div id="editor-seats"></div>
+      </div>
+      <form id="guest-form" hidden>
+        <h3 id="selected-seat"></h3>
+        <label>氏名 <input id="edit-name" required></label>
+        <label>新郎新婦との関係 <input id="edit-relation"></label>
+        <label>紹介文 <textarea id="edit-intro" rows="2"></textarea></label>
+        <label>詳しいエピソード <textarea id="edit-story" rows="3"></textarea></label>
+        <div class="editor-destination">
+          <label>移動先の卓 <select id="edit-table"></select></label>
+          <label>移動先の位置 <select id="edit-position"></select></label>
+        </div>
+        <p id="move-note"></p>
+        <button class="primary" type="submit">ゲスト情報と座席を保存</button>
+        <button id="remove-guest" type="button">ゲストを削除</button>
+      </form>
+    </section>
+  </fieldset>
+</main>
+</body>
+</html>

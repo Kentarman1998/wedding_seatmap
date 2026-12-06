@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="結婚式の席次表と、ゲストひとりひとりとの思い出。">
+<title>結婚式の席次表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap">
+<link rel="preload" href="fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="guests.js" defer></script>
+<script src="seating.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <img class="hero-photo" src="images/wedding-chapel.webp" width="1920" height="1280" alt="教会の木のベンチの間を歩く健太さんと彩優美さん" fetchpriority="high">
+  <div class="hero-content">
+    <p class="subtitle">結婚式の席次表</p>
+    <h1 id="couple" class="couple" lang="en"></h1>
+    <time id="date"></time>
+    <a class="hero-link" href="#venue-map">卓配置を見る</a>
+  </div>
+</header>
+<div class="page-body">
+<main>
+  <section class="map-section" aria-labelledby="venue-map">
+    <div class="map">
+      <h2 id="venue-map">会場の卓配置</h2>
+      <div class="venue">
+        <p class="venue-stage">高砂・新郎新婦席</p>
+        <nav class="table-nav" aria-labelledby="venue-map"></nav>
+        <p class="venue-entry">入口側</p>
+      </div>
+    </div>
+  </section>
+  <p class="instruction">卓を選ぶと卓内の座席図へ、お名前を選ぶとゲストの紹介へ移動します。写真とエピソードはゲストのアイコンから開けます。</p>
+  <div id="seats"></div>
+  <div class="wedding-gallery">
+    <img src="images/wedding-street.webp" width="1200" height="1800" alt="石畳の街で手をつなぐ健太さんと彩優美さん" loading="lazy" decoding="async">
+    <img src="images/wedding-garden.webp" width="1200" height="1800" alt="庭園で花束を手に笑顔を交わす健太さんと彩優美さん" loading="lazy" decoding="async">
+  </div>
+</main>
+<footer>お越しいただき、ありがとうございます。</footer>
+</div>
+<template id="card">
+  <article class="card">
+    <button class="icon" type="button" aria-haspopup="dialog"></button>
+    <div>
+      <p class="relation"></p>
+      <h4 class="name"><span class="guest-name"></span></h4>
+      <p class="description"></p>
+    </div>
+  </article>
+</template>
+<dialog aria-labelledby="guest-name">
+  <div class="profile">
+    <form method="dialog"><button class="close" aria-label="閉じる" autofocus>×</button></form>
+    <p class="relation" id="guest-seat"></p>
+    <p class="relation" id="guest-relation"></p>
+    <h2 id="guest-name"></h2>
+    <div id="photos"></div>
+    <p id="story"></p>
+  </div>
+</dialog>
+</body>
+</html>

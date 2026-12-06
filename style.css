@@ -1,0 +1,154 @@
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("fonts/bodoni-moda.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("fonts/bodoni-moda-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #24382e;
+  --muted: #4d5b51;
+  --paper: #fff;
+  --sage-wash: #f4f8f5;
+  --sage-accent: #e4efe7;
+  --line: #d9e5dc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.65 "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+.page-body { position: relative; isolation: isolate; }
+.page-body::before, .page-body::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: min(66vw, 900px);
+  min-height: 360px;
+  background: url("images/wedding-florals.webp") center / cover no-repeat;
+  opacity: .38;
+  pointer-events: none;
+  z-index: -1;
+}
+.page-body::before { top: 0; mask-image: linear-gradient(#000 65%, transparent); }
+.page-body::after { bottom: 0; mask-image: linear-gradient(transparent, #000 38%); }
+
+h1, h2, h3, h4, p { margin: 0; }
+main { width: min(1280px, calc(100% - 3rem)); margin: auto; padding: 2.5rem 0 3rem; }
+.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(440px, 65svh, 720px); overflow: hidden; color: #fff; background: #322b22; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; z-index: -2; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, #191510b5, #19151000 73%), linear-gradient(0deg, #191510ab, transparent 62%); z-index: -1; }
+.hero-content { width: min(1160px, calc(100% - 4rem)); margin: 0 auto; padding: 4rem 0 clamp(2rem, 7vw, 5rem); text-align: right; }
+.couple { margin: .5rem 0 .1rem; font: italic 500 clamp(3.25rem, 8vw, 7.5rem)/1.12 "Bodoni Moda", Georgia, serif; letter-spacing: -.038em; }
+.hero time { display: block; margin-top: .65rem; font: 500 clamp(1.1rem, 2vw, 1.5rem)/1.2 "Bodoni Moda", Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: .16em; }
+.subtitle { font-size: .875rem; font-weight: 600; letter-spacing: .2em; }
+.hero-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.5rem; padding: .45rem 1.15rem; border: 1px solid #ffffffa6; border-radius: 99rem; background: #2019114d; color: inherit; text-decoration: none; font-size: .875rem; }
+.hero-link:hover { background: #201911a6; }
+.hero-link:focus-visible { outline-color: #fff; }
+.map-section { width: min(100%, 660px); margin: 0 auto; }
+.map { text-align: center; }
+.map h2 { font-size: clamp(1.35rem, 4vw, 1.85rem); letter-spacing: .09em; margin-bottom: 1rem; scroll-margin-top: 1rem; }
+.table-nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: clamp(2.75rem, 9vw, 3.65rem);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--table-ink);
+  color: white;
+  font-weight: 900;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+.table-nav a::after { content: ""; position: absolute; inset: .25rem; border: 1px dashed #ffffff70; border-radius: 48% 52% 49% 51%; pointer-events: none; }
+.table-nav a:hover { filter: brightness(1.14); }
+.instruction { padding: 1.2rem 0; text-align: center; color: var(--muted); font-size: .9375rem; }
+#seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; align-items: stretch; }
+.group { padding: 1rem; border-radius: 1.25rem; min-width: 0; background: var(--paper); border: 1px solid color-mix(in srgb, var(--table-ink) 22%, var(--paper)); box-shadow: 0 4px 16px #2445330b; }
+.group h3 {
+  scroll-margin-top: 1rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--table-ink) 30%, transparent);
+  color: var(--table-ink);
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.group h3:target { text-decoration: underline; text-underline-offset: .2em; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.card { display: grid; grid-template-columns: 2.875rem minmax(0, 1fr); gap: .7rem; align-items: start; padding: .72rem 0; overflow-wrap: anywhere; }
+.card + .card { border-top: 1px solid color-mix(in srgb, var(--table-ink) 18%, transparent); }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.icon { display: grid; place-items: center; width: 2.875rem; height: 2.875rem; padding: 0; background: var(--paper); color: var(--table-ink); border: 1px solid var(--table-ink); border-radius: 50%; font-size: 1.3rem; overflow: hidden; }
+.icon:hover { background: #fff; box-shadow: 0 0 0 2px var(--table-ink); }
+.icon img { width: 100%; height: 100%; object-fit: cover; }
+.relation { color: var(--table-ink, var(--muted)); font-size: .875rem; font-weight: 700; }
+.name { font-size: 1.05rem; line-height: 1.45; margin: .12rem 0 .24rem; }
+.description { color: #263c50; white-space: pre-line; font-size: 1rem; line-height: 1.55; }
+footer { border-top: 1px solid var(--line); text-align: center; padding: 1.5rem 1rem; color: var(--muted); }
+dialog { width: min(570px, calc(100% - 1.5rem)); max-height: 88vh; max-height: 88dvh; padding: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: #11253bad; }
+.profile { padding: clamp(1rem, 5vw, 2rem); overflow-wrap: anywhere; }
+.profile form { display: flex; justify-content: flex-end; position: sticky; top: 0; }
+.close { border: 1px solid var(--line); border-radius: 50%; background: #fff; width: 2.75rem; height: 2.75rem; font-size: 1.4rem; }
+#photos { display: grid; gap: .75rem; margin: 1rem 0; }
+#photos:empty { display: none; }
+#photos img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+#story { margin-top: .5rem; }
+@media (max-width: 1100px) { #seats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  main { width: calc(100% - 1.5rem); padding-top: 1.15rem; }
+  .hero { min-height: clamp(365px, 62svh, 530px); text-align: center; }
+  .hero-content { width: calc(100% - 1.5rem); padding: 3rem 0 2rem; text-align: center; }
+  .hero-photo { object-position: 29% 54%; }
+  .hero::before { background: linear-gradient(0deg, #191510d1, #19151026 84%); }
+  .couple { font-size: clamp(2.4rem, 10vw, 4.5rem); }
+  #seats { grid-template-columns: minmax(0, 1fr); }
+  .instruction { text-align: left; padding: 1rem .2rem; }
+  .group { padding: .9rem 1rem; }
+}
+
+.venue { padding: .7rem .5rem; background: var(--sage-wash); border: 1px solid var(--line); border-radius: 1.1rem; }
+.venue-stage, .venue-entry { width: fit-content; margin: auto; font-size: .875rem; }
+.venue-stage { padding: .2rem 1rem; border-radius: .4rem; background: var(--sage-accent); font-weight: 700; }
+.venue-entry { color: var(--muted); }
+.table-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin: .75rem auto; }
+.venue-row { display: flex; justify-content: center; gap: clamp(.55rem, 2vw, 1.4rem); }
+.seat-direction { margin: .65rem 0 0; text-align: center; color: var(--table-ink); font-size: .875rem; font-weight: 700; }
+.seat-diagram { position: relative; width: min(100%, 22rem); height: 14.5rem; margin: .4rem auto .75rem; }
+.seat-center, .seat-marker { position: absolute; display: grid; place-items: center; transform: translate(-50%, -50%); }
+.seat-center { top: 50%; left: 50%; width: min(27%, 5rem); aspect-ratio: 1; border: 2px solid var(--table-ink); border-radius: 50%; background: color-mix(in srgb, var(--tint) 50%, var(--paper)); color: var(--table-ink); font-size: 1.3rem; font-weight: 800; }
+.seat-marker { width: 32%; min-height: 2.75rem; border: 1px solid var(--table-ink); border-radius: .8rem; background: var(--paper); color: var(--table-ink); font-weight: 700; font-size: 1.0625rem; line-height: 1.15; text-align: center; padding: .15rem; overflow-wrap: anywhere; text-decoration: none; }
+.seat-diagram-even { width: min(100%, 20rem); height: auto; aspect-ratio: 1; }
+.seat-diagram-even .seat-marker { width: 27%; }
+.seat-diagram a:hover { background: var(--table-ink); color: white; }
+.card { scroll-margin-top: 1rem; }
+.card:target { outline: 2px solid var(--table-ink); outline-offset: 3px; border-radius: .45rem; }
+.map-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--table-ink); font-size: .875rem; }
+@media (max-width: 680px) {
+  .venue-row { gap: .8rem; }
+}
+
+.wedding-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.55rem, 2vw, 1.4rem); width: min(660px, 100%); margin: clamp(2rem, 6vw, 4rem) auto 0; }
+.wedding-gallery img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+
+.seat-marker > span { display: block; width: max-content; letter-spacing: -.025em; word-spacing: -.08em; }
+.seat-marker > span, .guest-name, #guest-name { white-space: nowrap; }
+
+.draft-banner { padding: .5rem 1rem; background: var(--sage-accent); text-align: center; font-weight: 700; }
